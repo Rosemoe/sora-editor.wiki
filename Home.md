@@ -24,13 +24,12 @@ Now you have finished all the steps! Start to use this editor in your project!
 Do not rely on any non-public method in project. As developing, these methods will probably be changed or even be removed from the project.And your application might crash because of the unsafe usage.   
 Here are the public methods in RoseEditor.java:   
 Method | Description
-- | -
+-|-
 setEditable(boolean editable) | Set whether text can be edited   
 setCanScale(boolean scale) | Allow to scale text size by thumb   
 setText(CharSequence text) | Set the editor's text displaying   
 setTextSize(float textSize) | Set the editor's text size in sp unit. This value must be > 0   
 getColorScheme() | Get the ColorScheme object of this editor   
-
 getText() | Get text. Modification to this result object is not suggested.   
 setHighlightCurrentBlock(boolean highlightCurrentBlock) | Set whether current code block will be highlighted (For vertical line)   
 setPaintLabel(boolean paintLabel) |  Set whether current code block will be highlighted (For line background)   
