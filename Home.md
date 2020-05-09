@@ -1,4 +1,7 @@
-Welcome to the CodeEditor wiki!   
+# Welcome to the CodeEditor wiki!   
+
+***
+
 # Introduction   
 CodeEditor (RoseCodeEditor) is a profession code editor works on Android device with some wonderful abilities.   
 As mentioned in README.md, this code editor supports code highlighting, intelligent auto-completion, code block highlighting and other functions.   
@@ -7,22 +10,33 @@ If you like this project, don't forget to **star** this project! I'll appreciate
 # Get started   
 This project is still developing and it hasn't been deployed to anywhere.   
 So I sorry to tell to that you have to add files of this project to your project manually.   
+I will pushlish package to jcenter or other places in future.   
+Here are the steps to add this project:   
 * Step 1:   
 Copy files in src/assets/ to your project(If you do not want to use S5droid language,please go on to next step)  
 * Step 2:
 Copy files in src/res/layout to your project(Except src/res/layout/activity_main.xml)   
 Copy files in src/java/ to your project(Except src/com/rose/editor/android/MainActivity.java)    
 * Step 3:
-Change these files "import com.rose.editor.android.R" to "import yourPackageName.R" : 
-**  /src/java/com/rose/editor/android/AutoCompletePanel.java   
-**  /src/java/com/rose/editor/android/TextComposePanel.java   
+Change these files "import com.rose.editor.android.R" to "import yourPackageName.R" :    
+  /src/java/com/rose/editor/android/AutoCompletePanel.java   
+  /src/java/com/rose/editor/android/TextComposePanel.java   
 * Step 4:
-Create the editor in your code and add it to somewhere you like.
+Create the editor in your code and add it to somewhere you like.    
+```Java
+// Create with Context
+RoseEditor editor = new RoseEditor(context);
+// Set a language. Otherwise, EmptyLanguage will be used.
+editor.setEditorLanguage(new JavaLanguage());
+// Set text with a CharSequence
+editor.setText("public class Main {\n\n\tpublic static void main(String[] args) {\n\t\t\n\t}\n\n}");
+```
 * Okay!
-Now you have finished all the steps! Start to use this editor in your project!
+Now you have finished all the steps! Start to use this editor in your project!   
+Note: Xml attributes are not supported at the moment.
 # Public APIs
-Do not rely on any non-public method in project. As developing, these methods will probably be changed or even be removed from the project.And your application might crash because of the unsafe usage.   
-Here are the public methods in RoseEditor.java:   
+**Do not rely on any non-public method in project.** As developing, these methods will probably be changed or even be removed from the project. And your application **might crash** because of the unsafe usage.   
+Here are the public methods frequently used in `RoseEditor`:   
 Method | Description
 -|-
 setEditable(boolean editable) | Set whether text can be edited   
@@ -54,3 +68,17 @@ setCursorWidth(float width) | Width of cursor
 getLineCount() | Line count of text   
 getFirstVisibleLine() | Get first visible line on screen   
 getLastVisibleLine() | Get last visible line on screen   
+copyText() | Copy text selected to clipboard   
+pasteText() | Paste text from clipboard   
+moveSelectionDown() | Move selection down
+moveSelectionUp() | Move selection up
+moveSelectionLeft() | Move selection left
+moveSelectionRight() | Move selection right
+moveSelectionHome() | Move home
+moveSelectionEnd() | Move end
+movePageUp() | Move up distance of one page (If available)
+movePageDown() | Move down distance of one page (If available)
+hideAutoCompletePanel() | Hide the panel immediately
+setSelection(int line, int column) | Set cursor position
+setSelectionRegion(int lineLeft, int columnLeft, int lineRight, int columnRight) | Set cursor range
+selectAll() | Select all text
