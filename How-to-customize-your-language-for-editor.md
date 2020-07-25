@@ -18,10 +18,10 @@ You may obtain a example flex for Java in ThisRepo/jflex/
 ```Java
 public class XxxCodeAnalyzer {
 
-	public void analyze(CharSequence content, TextAnalyzer.TextColors colors, TextAnalyzer.AnalyzeThread.Delegate delegate) {
+	public void analyze(CharSequence content, TextAnalyzeResult colors, TextAnalyzer.AnalyzeThread.Delegate delegate) {
 		//Analyze code here(Use your Lexer)
 		//Use colors.addIfNeeded() to add a new span if required
-		//Use colors.add() to add a new span forcely
+		//Use colors.add() to add a new span forcibly
 		//Use colors.addBlockLine() to add a new code block line
 		//Use colors.setNavigation() to specify navigation list
 		//Assign colors.mExtra to pass your information to AutoCompleteProvider module
