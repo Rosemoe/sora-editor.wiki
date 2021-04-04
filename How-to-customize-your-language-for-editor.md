@@ -7,7 +7,7 @@ This way supports: Highlight(Keywords,Comments,Operators,Literals), Code block l
 This method is quite simple for everyone, but it will have some limits that are annoying.   
 If you want to get advanced features of CodeEditor, you'd better use the followig method.   
 ### Advanced Method - For experts   
-* Make a lexer for the language (Use JFlex or ANTLR to analyze code and highlight. JFlex is recommended)   
+* Make a lexer for the language (Use JFlex or ANTLR to analyze code and highlight.)   
 [ANTLR Website](https://www.antlr.org/)   
 [ANTLR4 Repository](https://github.com/antlr/antlr4)   
 [Grammars for ANTLR4](https://github.com/antlr/grammars-v4)   
@@ -24,10 +24,11 @@ public class XxxCodeAnalyzer {
 		//Use colors.add() to add a new span forcibly
 		//Use colors.addBlockLine() to add a new code block line
 		//Use colors.setNavigation() to specify navigation list
-		//Assign colors.mExtra to pass your information to AutoCompleteProvider module
+		//Assign colors.mExtra to pass your information to your AutoCompleteProvider module
 		
 		//Note that you should stop when delegate.shouldAnalyze() returns false.
 		//...
+                //Call colors.determine() with line count after everything is done. Otherwise, the colors may not be shown
 	}
 
 }
@@ -38,7 +39,7 @@ A.Implement a AutoCompleteProvider by your self
 ```Java
 public class XxxAutoComplete {
 
-	public List<ResultItem> getAutoCompleteItems(String prefix, boolean isInCodeBlock, TextColorProvider.TextColors colors, int line) {
+	public List<ResultItem> getAutoCompleteItems(String prefix, boolean isInCodeBlock, TextAnalyzeResult colors, int line) {
 		//Match items here
 		//How to match is up to you (contains/startsWith/toLowerCase...)
 		//You can get information from last analysis by colors.mExtra
@@ -134,6 +135,13 @@ public class MyLanguage implements EditorLanguage {
 		//You should return formatted code
 		//If you can not,just return the given text
 	}
+
+        @Override
+        public NewlineHandler[] getNewlineHandlers() {
+            //This is a handler which is called each time the user enters a single newline character
+            //You are able to set a different text instead of "\n" to format text
+            return newlineHandlers;
+        }
 }
 ```
 * Apply your language   
