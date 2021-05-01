@@ -22,7 +22,6 @@ Available modules:
 * language-base
 * language-java
 * language-universal
-* language-s5d
 * language-html
 * language-python    
 ### Use sources directly
