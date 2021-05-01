@@ -28,4 +28,4 @@ Available modules:
 To include this project into your project:  
 * Copy `editor` module into your project and add it to your module's dependency.   
 * Copy `language-base` if you want to use languages we have created. Otherwise, you have done the process.   
-* Copy `language-java` , `language-s5d` , `language-universal`, `language-python`, `language-html` into your project if required.   
+* Copy `language-java` , `language-universal`, `language-python`, `language-html` into your project if required.   
