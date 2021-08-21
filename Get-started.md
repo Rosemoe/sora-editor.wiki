@@ -1,21 +1,12 @@
-## Get started
-[![](https://jitpack.io/v/Rosemoe/CodeEditor.svg)](https://jitpack.io/#Rosemoe/CodeEditor) 
+# Get started
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.Rosemoe.CodeEditor/editor.svg?label=Maven%20Central)]((https://search.maven.org/search?q=io.github.Rosemoe.CodeEditor%20editor))
+## Add denpendency
 ### Use Gradle
-* Step 1.Add the JitPack repository to your build file
-Add it in your root build.gradle at the end of repositories:
-```Gradle
-allprojects {
-  repositories {
-    ...
-    maven { url 'https://jitpack.io' }
-  }
-}
- ```
-* Step 2. Add the dependency to your app
-```Gradle
-dependencies {
-  implementation 'com.github.Rosemoe.CodeEditor:<moduleName>:<versionName>'
-}
+Add dependencies to your app directly.   
+Now the project is available in Maven Central, you do not have to extra repos to your gradle file.
+You will need to add severals lines to your **app's** `build.gradle` like this:
+```Gradle (Recommended)
+implementation 'com.github.Rosemoe.CodeEditor:<moduleName>:<versionName>'
 ```
 Available modules:     
 * editor
