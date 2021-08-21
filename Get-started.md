@@ -6,7 +6,7 @@ Add dependencies to your app directly.
 Now the project is available in Maven Central, you do not have to extra repos to your gradle file.
 You will need to add severals lines to your **app's** `build.gradle` like this:
 ```Gradle (Recommended)
-implementation 'com.github.Rosemoe.CodeEditor:<moduleName>:<versionName>'
+implementation 'io.github.Rosemoe.CodeEditor:<moduleName>:<versionName>'
 ```
 Available modules:     
 * editor
